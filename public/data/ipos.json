@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-11-30T08:25:24Z",
-  "as_of_date_npt": "2026-11-30",
+  "last_updated_utc": "2026-11-30T22:29:31Z",
+  "as_of_date_npt": "2026-12-01",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -14,9 +14,9 @@
     }
   },
   "counts": {
-    "Open": 6,
+    "Open": 5,
     "Upcoming": 1,
-    "Closed": 2,
+    "Closed": 3,
     "eligible_active": 3,
     "pipeline_skipped": 12
   },
@@ -25,26 +25,6 @@
     "missing_from_primary": []
   },
   "ipos": [
-    {
-      "id": "1695:4:2026-11-18",
-      "symbol": "C50MF",
-      "company_name": "Citizens Super 50",
-      "sector": "Mutual Fund",
-      "units": 100000000,
-      "price": 10.0,
-      "open_date": "2026-11-18",
-      "close_date": "2026-11-30",
-      "issue_manager": "Citizens Capital Limited",
-      "status": "Open",
-      "quota_type": "OTHER",
-      "quota_source": "tab",
-      "instrument": "MUTUAL_FUND",
-      "eligible": false,
-      "source_status": "Open",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-citizens-super-50-to-the-general-public-from-today-14th-mangsir-2083-2026-11-30",
-      "source": "sharesansar"
-    },
     {
       "id": "1553:8",
       "symbol": "KPL",
@@ -163,6 +143,26 @@
       "source_status": "Upcoming",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-3464500-units-ipo-shares-to-the-general-public-from-18th-mangsir-to-23rd-mangsir-2083-2026-11-25",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1695:4:2026-11-18",
+      "symbol": "C50MF",
+      "company_name": "Citizens Super 50",
+      "sector": null,
+      "units": 100000000,
+      "price": 10.0,
+      "open_date": "2026-11-18",
+      "close_date": "2026-11-30",
+      "issue_manager": "Citizens Capital Limited",
+      "status": "Closed",
+      "quota_type": "OTHER",
+      "quota_source": "tab",
+      "instrument": "MUTUAL_FUND",
+      "eligible": false,
+      "source_status": "Closed",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-citizens-super-50-to-the-general-public-from-today-14th-mangsir-2083-2026-11-30",
       "source": "sharesansar"
     },
     {
