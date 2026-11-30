@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-11-29T17:46:45Z",
-  "as_of_date_npt": "2026-11-29",
+  "last_updated_utc": "2026-11-30T08:25:24Z",
+  "as_of_date_npt": "2026-11-30",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -14,8 +14,8 @@
     }
   },
   "counts": {
-    "Open": 4,
-    "Upcoming": 3,
+    "Open": 6,
+    "Upcoming": 1,
     "Closed": 2,
     "eligible_active": 3,
     "pipeline_skipped": 12
@@ -26,15 +26,15 @@
   },
   "ipos": [
     {
-      "id": "1622:4:2026-11-25",
-      "symbol": "NGF",
-      "company_name": "Nabil Growth Fund",
+      "id": "1695:4:2026-11-18",
+      "symbol": "C50MF",
+      "company_name": "Citizens Super 50",
       "sector": "Mutual Fund",
       "units": 100000000,
       "price": 10.0,
-      "open_date": "2026-11-25",
+      "open_date": "2026-11-18",
       "close_date": "2026-11-30",
-      "issue_manager": "Nabil Investment Banking Limited",
+      "issue_manager": "Citizens Capital Limited",
       "status": "Open",
       "quota_type": "OTHER",
       "quota_source": "tab",
@@ -42,7 +42,7 @@
       "eligible": false,
       "source_status": "Open",
       "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/nabil-investment-banking-limited-has-published-an-offer-letter-to-issue-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-nabil-growth-fund-to-the-general-public-from-9th-mangsir-to-14th-mangsir-2083-2026-11-13",
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-citizens-super-50-to-the-general-public-from-today-14th-mangsir-2083-2026-11-30",
       "source": "sharesansar"
     },
     {
@@ -66,15 +66,35 @@
       "source": "sharesansar"
     },
     {
-      "id": "1695:4:2026-11-18",
-      "symbol": "C50MF",
-      "company_name": "Citizens Super 50",
+      "id": "1363:8",
+      "symbol": "AELTD",
+      "company_name": "Aashutosh Energy Limited",
+      "sector": "Hydropower",
+      "units": 60000,
+      "price": 100.0,
+      "open_date": "2026-11-30",
+      "close_date": "2026-12-03",
+      "issue_manager": "NMB Capital Limited",
+      "status": "Open",
+      "quota_type": "FOREIGN_EMPLOYMENT",
+      "quota_source": "offer_letter",
+      "instrument": "IPO",
+      "eligible": true,
+      "source_status": "Open",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-60000-units-ipo-shares-to-foreign-nepalese-employees-from-14th-mangsir-to-17th-mangsir-2083-2026-11-19",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1622:4:2026-11-25",
+      "symbol": "NGF",
+      "company_name": "Nabil Growth Fund",
       "sector": "Mutual Fund",
       "units": 100000000,
       "price": 10.0,
-      "open_date": "2026-11-18",
-      "close_date": "2026-12-02",
-      "issue_manager": "Citizens Capital Limited",
+      "open_date": "2026-11-25",
+      "close_date": "2026-12-09",
+      "issue_manager": "Nabil Investment Banking Limited",
       "status": "Open",
       "quota_type": "OTHER",
       "quota_source": "tab",
@@ -82,7 +102,7 @@
       "eligible": false,
       "source_status": "Open",
       "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-has-extended-its-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-citizens-super-50-to-the-general-public-till-16th-mangsir-2083-2026-11-23",
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/nabil-investment-banking-limited-has-published-an-offer-letter-to-issue-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-nabil-growth-fund-to-the-general-public-from-9th-mangsir-to-14th-mangsir-2083-2026-11-13",
       "source": "sharesansar"
     },
     {
@@ -106,26 +126,6 @@
       "source": "sharesansar"
     },
     {
-      "id": "1363:8",
-      "symbol": "AELTD",
-      "company_name": "Aashutosh Energy Limited",
-      "sector": "Hydropower",
-      "units": 60000,
-      "price": 100.0,
-      "open_date": "2026-11-30",
-      "close_date": "2026-12-03",
-      "issue_manager": "NMB Capital Limited",
-      "status": "Upcoming",
-      "quota_type": "FOREIGN_EMPLOYMENT",
-      "quota_source": "offer_letter",
-      "instrument": "IPO",
-      "eligible": true,
-      "source_status": "Upcoming",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-60000-units-ipo-shares-to-foreign-nepalese-employees-from-14th-mangsir-to-17th-mangsir-2083-2026-11-19",
-      "source": "sharesansar"
-    },
-    {
       "id": "1363:5",
       "symbol": "AELTD",
       "company_name": "Aashutosh Energy Limited",
@@ -135,12 +135,12 @@
       "open_date": "2026-11-30",
       "close_date": "2026-12-14",
       "issue_manager": "NMB Capital Limited",
-      "status": "Upcoming",
+      "status": "Open",
       "quota_type": "OTHER",
       "quota_source": "tab",
       "instrument": "IPO",
       "eligible": false,
-      "source_status": "Upcoming",
+      "source_status": "Open",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-600000-units-ipo-shares-to-the-project-affected-locals-of-lamjung-district-from-14th-mangsir-to-28th-mangsir-2083-2026-11-19",
       "source": "sharesansar"
