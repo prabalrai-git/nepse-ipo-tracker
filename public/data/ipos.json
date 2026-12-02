@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-01T16:07:56Z",
-  "as_of_date_npt": "2026-12-01",
+  "last_updated_utc": "2026-12-02T06:53:08Z",
+  "as_of_date_npt": "2026-12-02",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -14,39 +14,17 @@
     }
   },
   "counts": {
-    "Open": 5,
+    "Open": 4,
     "Upcoming": 1,
-    "Closed": 3,
-    "eligible_active": 3,
+    "Closed": 4,
+    "eligible_active": 2,
     "pipeline_skipped": 12
   },
-  "warnings": [
-    "status mismatch KPL [IPO to Migrant Workers]: site says Closed, dates 2026-11-26..2026-12-01 say Open (using dates)"
-  ],
+  "warnings": [],
   "crosscheck": {
     "missing_from_primary": []
   },
   "ipos": [
-    {
-      "id": "1553:8",
-      "symbol": "KPL",
-      "company_name": "Kantipur Pharmaceuticals Lab Limited",
-      "sector": "Manufacturing and Processing",
-      "units": 90000,
-      "price": 100.0,
-      "open_date": "2026-11-26",
-      "close_date": "2026-12-01",
-      "issue_manager": "Muktinath Capital Limited",
-      "status": "Open",
-      "quota_type": "FOREIGN_EMPLOYMENT",
-      "quota_source": "offer_letter",
-      "instrument": "IPO",
-      "eligible": true,
-      "source_status": "Closed",
-      "status_conflict": true,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/kantipur-pharmaceuticals-lab-limited-has-published-an-offer-letter-to-issue-90000-units-ipo-shares-to-foreign-nepalese-employees-from-10th-mangsir-to-15th-mangsir-2083-2026-11-16",
-      "source": "sharesansar"
-    },
     {
       "id": "1363:8",
       "symbol": "AELTD",
@@ -145,6 +123,26 @@
       "source_status": "Upcoming",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-3464500-units-ipo-shares-to-the-general-public-from-18th-mangsir-to-23rd-mangsir-2083-2026-11-25",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1553:8",
+      "symbol": "KPL",
+      "company_name": "Kantipur Pharmaceuticals Lab Limited",
+      "sector": null,
+      "units": 90000,
+      "price": 100.0,
+      "open_date": "2026-11-26",
+      "close_date": "2026-12-01",
+      "issue_manager": "Muktinath Capital Limited",
+      "status": "Closed",
+      "quota_type": "FOREIGN_EMPLOYMENT",
+      "quota_source": "offer_letter",
+      "instrument": "IPO",
+      "eligible": true,
+      "source_status": "Closed",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/kantipur-pharmaceuticals-lab-limited-has-published-an-offer-letter-to-issue-90000-units-ipo-shares-to-foreign-nepalese-employees-from-10th-mangsir-to-15th-mangsir-2083-2026-11-16",
       "source": "sharesansar"
     },
     {
