@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-02T06:53:08Z",
-  "as_of_date_npt": "2026-12-02",
+  "last_updated_utc": "2026-12-02T21:35:33Z",
+  "as_of_date_npt": "2026-12-03",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -16,7 +16,7 @@
   "counts": {
     "Open": 4,
     "Upcoming": 1,
-    "Closed": 4,
+    "Closed": 3,
     "eligible_active": 2,
     "pipeline_skipped": 12
   },
@@ -183,26 +183,6 @@
       "source_status": "Closed",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-is-closing-its-1690000-units-ipo-shares-to-the-project-affected-locals-of-dolakha-district-from-today-1st-mangsir-2083-2026-11-17",
-      "source": "sharesansar"
-    },
-    {
-      "id": "1171:8",
-      "symbol": "HPHL",
-      "company_name": "Him Parbat Hydropower Limited",
-      "sector": null,
-      "units": 422500,
-      "price": 100.0,
-      "open_date": "2026-10-28",
-      "close_date": "2026-11-02",
-      "issue_manager": "Citizens Capital Limited",
-      "status": "Closed",
-      "quota_type": "FOREIGN_EMPLOYMENT",
-      "quota_source": "offer_letter",
-      "instrument": "IPO",
-      "eligible": true,
-      "source_status": "Closed",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-422500-units-ipo-shares-to-foreign-nepalese-employees-from-11th-kartik-to-16th-kartik-2083-2026-10-12",
       "source": "sharesansar"
     }
   ]
