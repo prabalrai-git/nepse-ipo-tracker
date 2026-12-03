@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-02T21:35:33Z",
+  "last_updated_utc": "2026-12-03T11:31:27Z",
   "as_of_date_npt": "2026-12-03",
   "sources": {
     "primary": {
@@ -20,7 +20,10 @@
     "eligible_active": 2,
     "pipeline_skipped": 12
   },
-  "warnings": [],
+  "warnings": [
+    "status mismatch AELTD [IPO to Migrant Workers]: site says Closed, dates 2026-11-30..2026-12-03 say Open (using dates)",
+    "status mismatch NGF [Mutual Fund]: site says Closed, dates 2026-11-25..2026-12-03 say Open (using dates)"
+  ],
   "crosscheck": {
     "missing_from_primary": []
   },
@@ -40,8 +43,8 @@
       "quota_source": "offer_letter",
       "instrument": "IPO",
       "eligible": true,
-      "source_status": "Open",
-      "status_conflict": false,
+      "source_status": "Closed",
+      "status_conflict": true,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-60000-units-ipo-shares-to-foreign-nepalese-employees-from-14th-mangsir-to-17th-mangsir-2083-2026-11-19",
       "source": "sharesansar"
     },
@@ -53,16 +56,16 @@
       "units": 100000000,
       "price": 10.0,
       "open_date": "2026-11-25",
-      "close_date": "2026-12-09",
+      "close_date": "2026-12-03",
       "issue_manager": "Nabil Investment Banking Limited",
       "status": "Open",
       "quota_type": "OTHER",
       "quota_source": "tab",
       "instrument": "MUTUAL_FUND",
       "eligible": false,
-      "source_status": "Open",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/nabil-investment-banking-limited-has-published-an-offer-letter-to-issue-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-nabil-growth-fund-to-the-general-public-from-9th-mangsir-to-14th-mangsir-2083-2026-11-13",
+      "source_status": "Closed",
+      "status_conflict": true,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/nabil-investment-banking-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-nabil-growth-fund-to-the-general-public-from-today-17th-mangsir-2083-2026-12-03",
       "source": "sharesansar"
     },
     {
