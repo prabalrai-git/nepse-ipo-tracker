@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-08T21:20:31Z",
+  "last_updated_utc": "2026-12-09T11:25:32Z",
   "as_of_date_npt": "2026-12-09",
   "sources": {
     "primary": {
@@ -20,7 +20,9 @@
     "eligible_active": 1,
     "pipeline_skipped": 12
   },
-  "warnings": [],
+  "warnings": [
+    "status mismatch HPHL [IPO]: site says Closed, dates 2026-12-04..2026-12-09 say Open (using dates)"
+  ],
   "crosscheck": {
     "missing_from_primary": []
   },
@@ -40,8 +42,8 @@
       "quota_source": "offer_letter",
       "instrument": "IPO",
       "eligible": true,
-      "source_status": "Open",
-      "status_conflict": false,
+      "source_status": "Closed",
+      "status_conflict": true,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-3464500-units-ipo-shares-to-the-general-public-from-18th-mangsir-to-23rd-mangsir-2083-2026-11-25",
       "source": "sharesansar"
     },
