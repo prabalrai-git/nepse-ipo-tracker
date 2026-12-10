@@ -1,27 +1,26 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { nextTick, watch } from 'vue'
 import type { TabKey } from '../types'
+import { TABS } from '../utils/tabs'
 
 const props = defineProps<{
   modelValue: TabKey
   counts: Record<TabKey, number>
-  allLabel: string
 }>()
 defineEmits<{ 'update:modelValue': [TabKey] }>()
 
-const tabs = computed<{ key: TabKey; label: string }[]>(() => [
-  { key: 'eligible', label: props.allLabel },
-  { key: 'foreign', label: 'Foreign 10%' },
-  { key: 'general', label: 'General Public' },
-  { key: 'upcoming', label: 'Upcoming' },
-])
+// With eight categories the strip scrolls: keep the selected one in view.
+watch(() => props.modelValue, async () => {
+  await nextTick()
+  document.querySelector('[role=tab][aria-selected=true]')?.scrollIntoView({ inline: 'center', block: 'nearest' })
+}, { flush: 'post' })
 </script>
 
 <template>
-  <div class="no-scrollbar overflow-x-auto border-b border-ink px-4 py-3" role="tablist" aria-label="Filter issues">
+  <div class="no-scrollbar overflow-x-auto border-b border-ink px-4 py-3" role="tablist" aria-label="Categories">
     <div class="flex w-max gap-2">
       <button
-        v-for="t in tabs"
+        v-for="t in TABS"
         :key="t.key"
         role="tab"
         type="button"

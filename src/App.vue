@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { Ipo, TabKey } from './types'
 import FilterTabs from './components/FilterTabs.vue'
 import IpoCard from './components/IpoCard.vue'
@@ -7,6 +7,7 @@ import PwaStatus from './components/PwaStatus.vue'
 import SetupModal from './components/SetupModal.vue'
 import { useIpos } from './composables/useIpos'
 import { useNow } from './composables/useNow'
+import { TAB_KEYS, TABS } from './utils/tabs'
 import { ageHours, closeAt, fmtMoment, fmtTime, JST, liveStatus, MERO_SHARE_URL, NPT, openAt } from './utils/time'
 
 const STALE_AFTER_HOURS = 30 // scraper runs twice a day; beyond this something is wrong
@@ -15,30 +16,33 @@ const { feed, ipos, loading, error, fromCache, reload } = useIpos()
 const setupOpen = ref(false)
 const now = useNow()
 
-function stored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-  try {
-    const v = localStorage.getItem(key)
-    return allowed.includes(v as T) ? (v as T) : fallback
-  } catch {
-    return fallback
-  }
+// Each category is its own page: the address is /#foreign, /#local, ... so the back button works.
+function tabFromHash(): TabKey {
+  const k = window.location.hash.replace(/^#\/?/, '') as TabKey
+  return TAB_KEYS.includes(k) ? k : 'eligible'
 }
-function store(key: string, value: string): void {
-  try { localStorage.setItem(key, value) } catch { /* private mode: preference just won't persist */ }
-}
-
-const tab = ref<TabKey>(stored<TabKey>('ipo-tab', ['eligible', 'foreign', 'general', 'upcoming'], 'eligible'))
-const showOther = ref(stored('ipo-show-other', ['0', '1'], '0') === '1')
-watch(tab, (v) => store('ipo-tab', v))
-watch(showOther, (v) => store('ipo-show-other', v ? '1' : '0'))
-
-const pool = computed<Ipo[]>(() => ipos.value.filter((i) => showOther.value || i.eligible))
+const tab = ref<TabKey>(tabFromHash())
+function onHashChange(): void { tab.value = tabFromHash() }
+onMounted(() => window.addEventListener('hashchange', onHashChange))
+onBeforeUnmount(() => window.removeEventListener('hashchange', onHashChange))
+watch(tab, (k) => {
+  if (tabFromHash() !== k) window.location.hash = k
+  window.scrollTo({ top: 0 })
+})
+const tabInfo = computed(() => TABS.find((t) => t.key === tab.value) ?? TABS[0])
 
 function matches(i: Ipo, key: TabKey): boolean {
-  if (key === 'foreign') return i.quota_type === 'FOREIGN_EMPLOYMENT'
-  if (key === 'general') return i.quota_type === 'GENERAL_PUBLIC'
-  if (key === 'upcoming') return liveStatus(i, now.value) === 'Upcoming'
-  return true
+  switch (key) {
+    case 'all': return true
+    case 'eligible': return i.eligible
+    case 'foreign': return i.quota_type === 'FOREIGN_EMPLOYMENT'
+    case 'general': return i.quota_type === 'GENERAL_PUBLIC'
+    case 'upcoming': return i.eligible && liveStatus(i, now.value) === 'Upcoming'
+    case 'local': return !i.eligible && (i.instrument === 'IPO' || i.instrument === 'FPO')
+    case 'funds': return i.instrument === 'MUTUAL_FUND'
+    case 'rights': return i.instrument === 'RIGHT_SHARE'
+    case 'debentures': return i.instrument === 'DEBENTURE'
+  }
 }
 
 function order(a: Ipo, b: Ipo): number {
@@ -53,14 +57,13 @@ function order(a: Ipo, b: Ipo): number {
 
 // Closed issues are not shown at all: only what you can still act on.
 const visible = computed(() =>
-  pool.value.filter((i) => liveStatus(i, now.value) !== 'Closed' && matches(i, tab.value)).sort(order),
+  ipos.value.filter((i) => liveStatus(i, now.value) !== 'Closed' && matches(i, tab.value)).sort(order),
 )
 
 // Badges count issues you can still act on (open or upcoming).
-const counts = computed<Record<TabKey, number>>(() => {
-  const active = pool.value.filter((i) => liveStatus(i, now.value) !== 'Closed')
-  const n = (k: TabKey) => active.filter((i) => matches(i, k)).length
-  return { eligible: n('eligible'), foreign: n('foreign'), general: n('general'), upcoming: n('upcoming') }
+const counts = computed(() => {
+  const active = ipos.value.filter((i) => liveStatus(i, now.value) !== 'Closed')
+  return Object.fromEntries(TABS.map((t) => [t.key, active.filter((i) => matches(i, t.key)).length])) as Record<TabKey, number>
 })
 
 const updatedAt = computed(() => (feed.value?.last_updated_utc ? Date.parse(feed.value.last_updated_utc) : null))
@@ -95,7 +98,7 @@ const unverified = computed(() => feed.value?.crosscheck?.missing_from_primary ?
           <svg viewBox="0 0 24 24" class="h-6 w-6" :class="loading ? 'animate-spin' : ''" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7" /><path d="M21 4v5h-5" /></svg>
         </button>
       </div>
-      <FilterTabs v-model="tab" :counts="counts" :all-label="showOther ? 'All Issues' : 'All Eligible'" />
+      <FilterTabs v-model="tab" :counts="counts" />
     </header>
 
     <section class="border-b border-ink bg-sun px-5 py-6 text-center">
@@ -144,18 +147,11 @@ const unverified = computed(() => feed.value?.crosscheck?.missing_from_primary ?
         <div v-if="!visible.length" class="border border-ink p-6 text-center">
           <p class="font-display text-lg font-bold">Nothing open or upcoming here</p>
           <p class="mt-1 text-xs text-ink-soft">
-            You'll get a phone alert the moment a matching IPO is announced.
+            <template v-if="tabInfo.alerts">You'll get a phone alert the moment a matching IPO is announced.</template>
+            <template v-else>No phone alerts are sent for this category.</template>
           </p>
         </div>
       </template>
-
-      <label class="flex items-start gap-3 border border-ink p-3 text-xs">
-        <input v-model="showOther" type="checkbox" class="mt-0.5 h-5 w-5 shrink-0 accent-[#f26b21]" />
-        <span>
-          <span class="font-bold">Also show other issues</span>
-          <span class="block text-ink-soft">Mutual funds, local-resident IPOs, right shares, debentures. No alerts are sent for these.</span>
-        </span>
-      </label>
 
       <p class="pt-2 text-center text-[11px] text-ink-soft">
         Data from ShareSansar, cross-checked with MeroLagani. Always confirm on MeroShare before applying.

@@ -39,4 +39,4 @@ export interface IpoFeed {
   ipos: Ipo[]
 }
 
-export type TabKey = 'eligible' | 'foreign' | 'general' | 'upcoming'
+export type TabKey = 'eligible' | 'all' | 'foreign' | 'general' | 'upcoming' | 'local' | 'funds' | 'rights' | 'debentures'
