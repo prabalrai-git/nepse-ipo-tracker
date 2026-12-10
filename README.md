@@ -1,5 +1,8 @@
 # NEPSE IPO Alert
 
+**Live app:** <https://prabalrai-git.github.io/nepse-ipo-tracker/>  
+**Repository:** <https://github.com/prabalrai-git/nepse-ipo-tracker>
+
 A free, installable web app (PWA) that tracks open and upcoming NEPSE IPOs and pushes an alert to your phone
 the moment one you can apply for is announced or opens.
 
@@ -43,7 +46,7 @@ Every alert has the same layout: a title (`NEPSE · OPEN NOW: KPL`), the company
 (Foreign 10% quota or General Public quota), and one **View details** button that opens the dashboard, where all
 the scraped details are. (To apply, open MeroShare yourself at <https://cdsc.com.np>.) Tapping the notification itself opens the dashboard too. On Android the app icon shows next to the alert. The
 workflow sets the dashboard address from your repository automatically (`DASHBOARD_URL`); for local runs you can put
-`DASHBOARD_URL=https://<you>.github.io/nepse-ipo-tracker/` in `.env`.
+`DASHBOARD_URL=https://prabalrai-git.github.io/nepse-ipo-tracker/` in `.env`.
 
 Each alert is sent **once**. What was sent is recorded in `scraper/notified_state.json`, and a message is only
 recorded after ntfy accepted it, so a failed send is retried on the next run instead of being lost.
@@ -99,7 +102,7 @@ Repository **Settings → Pages → Build and deployment → Source: GitHub Acti
 *"Get Pages site failed … Not Found"*.
 
 Then open **Actions → Deploy PWA to GitHub Pages → Run workflow**. When it finishes, your app is at
-`https://<your-username>.github.io/nepse-ipo-tracker/`.
+<https://prabalrai-git.github.io/nepse-ipo-tracker/>. (If you fork this project, replace `prabalrai-git` with your own GitHub username.)
 
 ### 5. Set up your phone (do this before the first scrape)
 
