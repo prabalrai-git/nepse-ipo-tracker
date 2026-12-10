@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-10T01:33:20Z",
+  "last_updated_utc": "2026-12-10T14:29:58Z",
   "as_of_date_npt": "2026-12-10",
   "sources": {
     "primary": {
@@ -18,9 +18,11 @@
     "Upcoming": 0,
     "Closed": 6,
     "eligible_active": 0,
-    "pipeline_skipped": 12
+    "pipeline_skipped": 14
   },
-  "warnings": [],
+  "warnings": [
+    "status mismatch KPL [IPO-Local]: site says Closed, dates 2026-11-26..2026-12-10 say Open (using dates)"
+  ],
   "crosscheck": {
     "missing_from_primary": []
   },
@@ -40,8 +42,8 @@
       "quota_source": "tab",
       "instrument": "IPO",
       "eligible": false,
-      "source_status": "Open",
-      "status_conflict": false,
+      "source_status": "Closed",
+      "status_conflict": true,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/kantipur-pharmaceuticals-lab-limited-has-published-an-offer-letter-to-issue-800000-units-ipo-shares-to-the-project-affected-locals-of-kavrepalanchowk-district-from-10th-mangsir-to-24th-mangsir-2083-2026-11-16",
       "source": "sharesansar"
     },
