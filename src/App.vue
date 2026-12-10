@@ -51,9 +51,12 @@ function order(a: Ipo, b: Ipo): number {
   return closeAt(b) - closeAt(a)
 }
 
-const visible = computed(() => pool.value.filter((i) => matches(i, tab.value)).sort(order))
+// Closed issues are not shown at all: only what you can still act on.
+const visible = computed(() =>
+  pool.value.filter((i) => liveStatus(i, now.value) !== 'Closed' && matches(i, tab.value)).sort(order),
+)
 
-// Badges count issues you can still act on (open or upcoming); closed ones just trail dimmed.
+// Badges count issues you can still act on (open or upcoming).
 const counts = computed<Record<TabKey, number>>(() => {
   const active = pool.value.filter((i) => liveStatus(i, now.value) !== 'Closed')
   const n = (k: TabKey) => active.filter((i) => matches(i, k)).length
@@ -64,7 +67,6 @@ const updatedAt = computed(() => (feed.value?.last_updated_utc ? Date.parse(feed
 const dataAge = computed(() => ageHours(feed.value?.last_updated_utc ?? null, now.value))
 const isStale = computed(() => dataAge.value != null && dataAge.value > STALE_AFTER_HOURS)
 const unverified = computed(() => feed.value?.crosscheck?.missing_from_primary ?? [])
-const hasActiveInView = computed(() => visible.value.some((i) => liveStatus(i, now.value) !== 'Closed'))
 </script>
 
 <template>
@@ -139,7 +141,7 @@ const hasActiveInView = computed(() => visible.value.some((i) => liveStatus(i, n
       <template v-else-if="feed">
         <IpoCard v-for="ipo in visible" :key="ipo.id" :ipo="ipo" />
 
-        <div v-if="!hasActiveInView" class="border border-ink p-6 text-center">
+        <div v-if="!visible.length" class="border border-ink p-6 text-center">
           <p class="font-display text-lg font-bold">Nothing open or upcoming here</p>
           <p class="mt-1 text-xs text-ink-soft">
             You'll get a phone alert the moment a matching IPO is announced.

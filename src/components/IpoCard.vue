@@ -21,7 +21,7 @@ const statusClass = computed(() =>
 </script>
 
 <template>
-  <article class="border border-ink bg-paper" :class="status === 'Closed' ? 'opacity-60' : ''">
+  <article class="border border-ink bg-paper">
     <header class="flex items-start justify-between gap-3 border-b border-ink p-4">
       <div class="min-w-0">
         <h2 class="font-display text-2xl font-bold leading-tight">{{ ipo.symbol }}</h2>
@@ -33,7 +33,7 @@ const statusClass = computed(() =>
       </div>
     </header>
 
-    <div v-if="status !== 'Closed'" class="border-b border-ink p-4">
+    <div class="border-b border-ink p-4">
       <CountdownTimer :target="target" :mode="status === 'Upcoming' ? 'open' : 'close'" />
     </div>
 
