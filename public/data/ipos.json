@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-09T11:25:32Z",
-  "as_of_date_npt": "2026-12-09",
+  "last_updated_utc": "2026-12-10T00:02:57Z",
+  "as_of_date_npt": "2026-12-10",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -14,39 +14,17 @@
     }
   },
   "counts": {
-    "Open": 3,
+    "Open": 2,
     "Upcoming": 0,
-    "Closed": 5,
-    "eligible_active": 1,
+    "Closed": 6,
+    "eligible_active": 0,
     "pipeline_skipped": 12
   },
-  "warnings": [
-    "status mismatch HPHL [IPO]: site says Closed, dates 2026-12-04..2026-12-09 say Open (using dates)"
-  ],
+  "warnings": [],
   "crosscheck": {
     "missing_from_primary": []
   },
   "ipos": [
-    {
-      "id": "1171:1",
-      "symbol": "HPHL",
-      "company_name": "Him Parbat Hydropower Limited",
-      "sector": "Hydropower",
-      "units": 3464500,
-      "price": 100.0,
-      "open_date": "2026-12-04",
-      "close_date": "2026-12-09",
-      "issue_manager": "Citizens Capital Limited",
-      "status": "Open",
-      "quota_type": "GENERAL_PUBLIC",
-      "quota_source": "offer_letter",
-      "instrument": "IPO",
-      "eligible": true,
-      "source_status": "Closed",
-      "status_conflict": true,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-3464500-units-ipo-shares-to-the-general-public-from-18th-mangsir-to-23rd-mangsir-2083-2026-11-25",
-      "source": "sharesansar"
-    },
     {
       "id": "1553:5",
       "symbol": "KPL",
@@ -85,6 +63,26 @@
       "source_status": "Open",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-600000-units-ipo-shares-to-the-project-affected-locals-of-lamjung-district-from-14th-mangsir-to-28th-mangsir-2083-2026-11-19",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1171:1",
+      "symbol": "HPHL",
+      "company_name": "Him Parbat Hydropower Limited",
+      "sector": null,
+      "units": 3464500,
+      "price": 100.0,
+      "open_date": "2026-12-04",
+      "close_date": "2026-12-09",
+      "issue_manager": "Citizens Capital Limited",
+      "status": "Closed",
+      "quota_type": "GENERAL_PUBLIC",
+      "quota_source": "offer_letter",
+      "instrument": "IPO",
+      "eligible": true,
+      "source_status": "Closed",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-has-published-an-offer-letter-to-issue-3464500-units-ipo-shares-to-the-general-public-from-18th-mangsir-to-23rd-mangsir-2083-2026-11-25",
       "source": "sharesansar"
     },
     {
