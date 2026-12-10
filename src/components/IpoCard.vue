@@ -3,15 +3,12 @@ import { computed } from 'vue'
 import type { Ipo } from '../types'
 import CountdownTimer from './CountdownTimer.vue'
 import { useNow } from '../composables/useNow'
-import { NPT, JST, openAt, closeAt, liveStatus, fmtMoment, fmtDay, fmtNumber, fmtRs, quotaLabel } from '../utils/time'
+import { NPT, JST, openAt, closeAt, liveStatus, fmtMoment, fmtDay, fmtRs, quotaLabel } from '../utils/time'
 
 const props = defineProps<{ ipo: Ipo }>()
 const now = useNow()
 
 const status = computed(() => liveStatus(props.ipo, now.value))
-const issueSize = computed(() =>
-  props.ipo.units != null && props.ipo.price != null ? props.ipo.units * props.ipo.price : null,
-)
 const target = computed(() => (status.value === 'Upcoming' ? openAt(props.ipo) : closeAt(props.ipo)))
 
 const statusClass = computed(() =>
@@ -21,13 +18,6 @@ const statusClass = computed(() =>
       ? 'bg-sun text-ink'
       : 'bg-paper text-ink-soft',
 )
-const rows = computed(() => [
-  ['Price / unit', fmtRs(props.ipo.price)],
-  ['Total units', fmtNumber(props.ipo.units)],
-  ['Issue size', fmtRs(issueSize.value)],
-  ['Sector', props.ipo.sector ?? '—'],
-  ['Manager', props.ipo.issue_manager ?? '—'],
-])
 </script>
 
 <template>
@@ -47,23 +37,32 @@ const rows = computed(() => [
       <CountdownTimer :target="target" :mode="status === 'Upcoming' ? 'open' : 'close'" />
     </div>
 
-    <dl class="px-4 pt-1 text-xs">
-      <div v-for="r in rows" :key="r[0]" class="flex items-baseline justify-between gap-4 py-1.5">
-        <dt class="shrink-0 text-ink-soft">{{ r[0] }}</dt>
-        <dd class="text-right font-bold tabular-nums">{{ r[1] }}</dd>
+    <div class="grid grid-cols-2 text-xs">
+      <div class="border-r border-ink p-4">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Opens</p>
+        <p class="mt-1 font-bold">{{ fmtDay(ipo.open_date) }}</p>
       </div>
-    </dl>
+      <div class="p-4">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Closes</p>
+        <p class="mt-1 font-bold">{{ fmtDay(ipo.close_date) }}</p>
+      </div>
+    </div>
 
-    <div class="mx-4 mb-4 mt-2 border-t border-ink pt-3 text-xs">
-      <div class="flex items-baseline justify-between gap-4 py-1">
-        <span class="text-ink-soft">Opens</span><span class="font-bold">{{ fmtDay(ipo.open_date) }}</span>
+    <div class="grid grid-cols-2 border-t border-ink text-xs">
+      <div class="border-r border-ink p-4">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Price</p>
+        <p class="mt-1 font-bold tabular-nums">{{ fmtRs(ipo.price) }}</p>
       </div>
-      <div class="flex items-baseline justify-between gap-4 py-1">
-        <span class="text-ink-soft">Closes</span><span class="font-bold">{{ fmtDay(ipo.close_date) }}</span>
+      <div class="p-4">
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Sector</p>
+        <p class="mt-1 font-bold">{{ ipo.sector ?? '—' }}</p>
       </div>
-      <p class="mb-1 mt-3 text-[11px] font-bold uppercase tracking-widest text-ink-soft">{{ status === 'Closed' ? 'Closed' : 'Closes (approx.)' }}</p>
-      <div class="flex items-baseline justify-between gap-4 py-1"><span>🇳🇵 Nepal time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), NPT) }}</span></div>
-      <div class="flex items-baseline justify-between gap-4 py-1"><span>🇯🇵 Japan time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), JST) }}</span></div>
+    </div>
+
+    <div class="border-t border-ink px-4 py-3 text-xs">
+      <p class="mb-1 text-[11px] font-bold uppercase tracking-widest text-ink-soft">{{ status === 'Closed' ? 'Closed' : 'Closes (approx.)' }}</p>
+      <div class="flex items-baseline justify-between gap-4 py-0.5"><span>🇳🇵 Nepal time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), NPT) }}</span></div>
+      <div class="flex items-baseline justify-between gap-4 py-0.5"><span>🇯🇵 Japan time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), JST) }}</span></div>
     </div>
   </article>
 </template>
