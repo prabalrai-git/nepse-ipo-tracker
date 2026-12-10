@@ -413,11 +413,10 @@ def run() -> dict[str, Any]:
         if i["status"] != "Closed" or date.fromisoformat(i["close_date"]) >= cutoff
     ]
 
-    # Sector only for issues that matter (a handful of requests).
+    # One company page per distinct company (a handful of requests), including recently
+    # closed issues, which the dashboard still lists.
     sectors: dict[str, str | None] = {}
     for it in items:
-        if it["status"] == "Closed":
-            continue
         url = it["_company_url"]
         if url not in sectors:
             sectors[url] = fetch_sector(http, url)

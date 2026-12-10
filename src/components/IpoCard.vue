@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Ipo } from '../types'
 import CountdownTimer from './CountdownTimer.vue'
 import { useNow } from '../composables/useNow'
-import { NPT, JST, openAt, closeAt, liveStatus, fmtMoment, fmtDay, fmtRs, quotaLabel } from '../utils/time'
+import { openAt, closeAt, liveStatus, fmtDay, fmtRs, quotaLabel } from '../utils/time'
 
 const props = defineProps<{ ipo: Ipo }>()
 const now = useNow()
@@ -57,12 +57,6 @@ const statusClass = computed(() =>
         <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Sector</p>
         <p class="mt-1 font-bold">{{ ipo.sector ?? '—' }}</p>
       </div>
-    </div>
-
-    <div class="border-t border-ink px-4 py-3 text-xs">
-      <p class="mb-1 text-[11px] font-bold uppercase tracking-widest text-ink-soft">{{ status === 'Closed' ? 'Closed' : 'Closes (approx.)' }}</p>
-      <div class="flex items-baseline justify-between gap-4 py-0.5"><span>🇳🇵 Nepal time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), NPT) }}</span></div>
-      <div class="flex items-baseline justify-between gap-4 py-0.5"><span>🇯🇵 Japan time</span><span class="font-bold tabular-nums">{{ fmtMoment(closeAt(ipo), JST) }}</span></div>
     </div>
   </article>
 </template>
