@@ -39,7 +39,7 @@ const statusClass = computed(() =>
 
     <div class="grid grid-cols-2 text-xs">
       <div class="border-r border-ink p-4">
-        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">Opens</p>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-ink-soft">{{ status === 'Upcoming' ? 'Opens' : 'Opened' }}</p>
         <p class="mt-1 font-bold">{{ fmtDay(ipo.open_date) }}</p>
       </div>
       <div class="p-4">
