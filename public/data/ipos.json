@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-14T00:51:57Z",
+  "last_updated_utc": "2026-12-14T14:08:34Z",
   "as_of_date_npt": "2026-12-14",
   "sources": {
     "primary": {
@@ -20,7 +20,9 @@
     "eligible_active": 0,
     "pipeline_skipped": 14
   },
-  "warnings": [],
+  "warnings": [
+    "status mismatch AELTD [IPO-Local]: site says Closed, dates 2026-11-30..2026-12-14 say Open (using dates)"
+  ],
   "crosscheck": {
     "missing_from_primary": []
   },
@@ -40,8 +42,8 @@
       "quota_source": "tab",
       "instrument": "IPO",
       "eligible": false,
-      "source_status": "Open",
-      "status_conflict": false,
+      "source_status": "Closed",
+      "status_conflict": true,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/aashutosh-energy-limited-has-published-an-offer-letter-to-issue-600000-units-ipo-shares-to-the-project-affected-locals-of-lamjung-district-from-14th-mangsir-to-28th-mangsir-2083-2026-11-19",
       "source": "sharesansar"
     },
