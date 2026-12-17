@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-16T19:26:28Z",
+  "last_updated_utc": "2026-12-17T05:53:32Z",
   "as_of_date_npt": "2026-12-17",
   "sources": {
     "primary": {
@@ -15,16 +15,36 @@
   },
   "counts": {
     "Open": 0,
-    "Upcoming": 0,
+    "Upcoming": 1,
     "Closed": 8,
     "eligible_active": 0,
-    "pipeline_skipped": 14
+    "pipeline_skipped": 13
   },
   "warnings": [],
   "crosscheck": {
     "missing_from_primary": []
   },
   "ipos": [
+    {
+      "id": "446:3:2027-01-01",
+      "symbol": "NICA",
+      "company_name": "NIC Asia Bank Limited",
+      "sector": "Commercial Bank",
+      "units": 74587835,
+      "price": 100.0,
+      "open_date": "2027-01-01",
+      "close_date": "2027-01-21",
+      "issue_manager": "NIMB Ace Capital Limited",
+      "status": "Upcoming",
+      "quota_type": "OTHER",
+      "quota_source": "tab",
+      "instrument": "RIGHT_SHARE",
+      "eligible": false,
+      "source_status": "Upcoming",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/nic-asia-bank-limited-has-published-an-offer-letter-to-issue-a-21-ratio-74587835-units-right-share-to-its-shareholders-from-17th-poush-2083-to-7th-magh-2083-2026-12-17",
+      "source": "sharesansar"
+    },
     {
       "id": "1363:5",
       "symbol": "AELTD",
