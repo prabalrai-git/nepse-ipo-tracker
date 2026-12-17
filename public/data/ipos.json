@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-17T05:53:32Z",
+  "last_updated_utc": "2026-12-17T15:47:39Z",
   "as_of_date_npt": "2026-12-17",
   "sources": {
     "primary": {
@@ -18,7 +18,7 @@
     "Upcoming": 1,
     "Closed": 8,
     "eligible_active": 0,
-    "pipeline_skipped": 13
+    "pipeline_skipped": 14
   },
   "warnings": [],
   "crosscheck": {
