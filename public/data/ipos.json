@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-17T15:47:39Z",
-  "as_of_date_npt": "2026-12-17",
+  "last_updated_utc": "2026-12-18T05:25:17Z",
+  "as_of_date_npt": "2026-12-18",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -16,13 +16,26 @@
   "counts": {
     "Open": 0,
     "Upcoming": 1,
-    "Closed": 8,
+    "Closed": 7,
     "eligible_active": 0,
     "pipeline_skipped": 14
   },
-  "warnings": [],
+  "warnings": [
+    "CROSS-CHECK: MeroLagani announces 'Kantipur Pharmaceuticals Lab Limited is going to issue its 7,29,000.00 units of IPO shares to the general public starting from 17th - 22nd Poush, 2083' but ShareSansar has no matching entry"
+  ],
   "crosscheck": {
-    "missing_from_primary": []
+    "missing_from_primary": [
+      {
+        "company_name": "Kantipur Pharmaceuticals Lab Limited",
+        "units": 729000,
+        "quota_type": "GENERAL_PUBLIC",
+        "kind": "IPO",
+        "announced": "Dec 18, 2026",
+        "text": "Kantipur Pharmaceuticals Lab Limited is going to issue its 7,29,000.00 units of IPO shares to the general public starting from 17th - 22nd Poush, 2083",
+        "url": "https://merolagani.com/AnnouncementDetail.aspx?id=69023",
+        "units_differ": false
+      }
+    ]
   },
   "ipos": [
     {
@@ -183,26 +196,6 @@
       "source_status": "Closed",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-citizens-super-50-to-the-general-public-from-today-14th-mangsir-2083-2026-11-30",
-      "source": "sharesansar"
-    },
-    {
-      "id": "1171:5",
-      "symbol": "HPHL",
-      "company_name": "Him Parbat Hydropower Limited",
-      "sector": "Hydropower",
-      "units": 1690000,
-      "price": 100.0,
-      "open_date": "2026-10-28",
-      "close_date": "2026-11-17",
-      "issue_manager": "Citizens Capital Limited",
-      "status": "Closed",
-      "quota_type": "OTHER",
-      "quota_source": "tab",
-      "instrument": "IPO",
-      "eligible": false,
-      "source_status": "Closed",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/him-parbat-hydropower-limited-is-closing-its-1690000-units-ipo-shares-to-the-project-affected-locals-of-dolakha-district-from-today-1st-mangsir-2083-2026-11-17",
       "source": "sharesansar"
     }
   ]
