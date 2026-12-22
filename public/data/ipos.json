@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-21T18:54:30Z",
+  "last_updated_utc": "2026-12-22T06:45:03Z",
   "as_of_date_npt": "2026-12-22",
   "sources": {
     "primary": {
@@ -15,7 +15,7 @@
   },
   "counts": {
     "Open": 0,
-    "Upcoming": 2,
+    "Upcoming": 3,
     "Closed": 7,
     "eligible_active": 1,
     "pipeline_skipped": 13
@@ -63,6 +63,26 @@
       "source_status": "Upcoming",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/nic-asia-bank-limited-has-published-an-offer-letter-to-issue-a-21-ratio-74587835-units-right-share-to-its-shareholders-from-17th-poush-2083-to-7th-magh-2083-2026-12-17",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1696:4:2027-01-05",
+      "symbol": "KEF2",
+      "company_name": "Kumari Equity Fund 2",
+      "sector": "Mutual Fund",
+      "units": 100000000,
+      "price": 10.0,
+      "open_date": "2027-01-05",
+      "close_date": "2027-01-08",
+      "issue_manager": "Kumari Capital Limited",
+      "status": "Upcoming",
+      "quota_type": "OTHER",
+      "quota_source": "tab",
+      "instrument": "MUTUAL_FUND",
+      "eligible": false,
+      "source_status": "Upcoming",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/kumari-capital-limited-has-published-an-offer-letter-to-issue-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-kumari-equity-fund-2-to-the-general-public-from-21st-poush-to-24th-poush-2083-2026-12-22",
       "source": "sharesansar"
     },
     {
