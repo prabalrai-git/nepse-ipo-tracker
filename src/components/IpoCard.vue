@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Ipo } from '../types'
 import CountdownTimer from './CountdownTimer.vue'
 import { useNow } from '../composables/useNow'
-import { openAt, closeAt, liveStatus, fmtDay, fmtRs, quotaLabel } from '../utils/time'
+import { openAt, closeAt, liveStatus, fmtDay, fmtRs, categoryLabel } from '../utils/time'
 
 const props = defineProps<{ ipo: Ipo }>()
 const now = useNow()
@@ -29,7 +29,7 @@ const statusClass = computed(() =>
       </div>
       <div class="flex shrink-0 flex-col items-end gap-1.5">
         <span class="border border-ink px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider" :class="statusClass">{{ status }}</span>
-        <span class="border border-ink px-2 py-0.5 text-[11px] font-bold" :class="ipo.quota_type === 'FOREIGN_EMPLOYMENT' ? 'bg-ink text-paper' : 'bg-paper'">{{ quotaLabel(ipo.quota_type) }}</span>
+        <span class="border border-ink px-2 py-0.5 text-[11px] font-bold" :class="ipo.quota_type === 'FOREIGN_EMPLOYMENT' ? 'bg-ink text-paper' : 'bg-paper'">{{ categoryLabel(ipo) }}</span>
       </div>
     </header>
 

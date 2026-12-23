@@ -60,8 +60,16 @@ export function fmtRs(n: number | null): string {
   return n == null ? '—' : `Rs ${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`
 }
 
-export const quotaLabel = (q: Ipo['quota_type']): string =>
-  q === 'FOREIGN_EMPLOYMENT' ? 'Foreign Employment (10%)' : q === 'GENERAL_PUBLIC' ? 'General Public' : 'Other'
+export function categoryLabel(i: Pick<Ipo, 'quota_type' | 'instrument'>): string {
+  switch (i.instrument) {
+    case 'RIGHT_SHARE': return 'Right Share'
+    case 'MUTUAL_FUND': return 'Mutual Fund'
+    case 'DEBENTURE': return 'Debenture'
+  }
+  const audience =
+    i.quota_type === 'FOREIGN_EMPLOYMENT' ? 'Foreign 10%' : i.quota_type === 'GENERAL_PUBLIC' ? 'General Public' : 'Local Residents'
+  return `${i.instrument} · ${audience}`
+}
 
 export function ageHours(iso: string | null, now: number): number | null {
   if (!iso) return null

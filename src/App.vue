@@ -19,7 +19,7 @@ const now = useNow()
 // Each category is its own page: the address is /#foreign, /#local, ... so the back button works.
 function tabFromHash(): TabKey {
   const k = window.location.hash.replace(/^#\/?/, '') as TabKey
-  return TAB_KEYS.includes(k) ? k : 'eligible'
+  return TAB_KEYS.includes(k) ? k : 'current'
 }
 const tab = ref<TabKey>(tabFromHash())
 function onHashChange(): void { tab.value = tabFromHash() }
@@ -29,19 +29,12 @@ watch(tab, (k) => {
   if (tabFromHash() !== k) window.location.hash = k
   window.scrollTo({ top: 0 })
 })
-const tabInfo = computed(() => TABS.find((t) => t.key === tab.value) ?? TABS[0])
 
 function matches(i: Ipo, key: TabKey): boolean {
   switch (key) {
-    case 'all': return true
-    case 'eligible': return i.eligible
+    case 'current': return liveStatus(i, now.value) === 'Open'
+    case 'upcoming': return liveStatus(i, now.value) === 'Upcoming'
     case 'foreign': return i.quota_type === 'FOREIGN_EMPLOYMENT'
-    case 'general': return i.quota_type === 'GENERAL_PUBLIC'
-    case 'upcoming': return i.eligible && liveStatus(i, now.value) === 'Upcoming'
-    case 'local': return !i.eligible && (i.instrument === 'IPO' || i.instrument === 'FPO')
-    case 'funds': return i.instrument === 'MUTUAL_FUND'
-    case 'rights': return i.instrument === 'RIGHT_SHARE'
-    case 'debentures': return i.instrument === 'DEBENTURE'
   }
 }
 
@@ -147,8 +140,7 @@ const unverified = computed(() => feed.value?.crosscheck?.missing_from_primary ?
         <div v-if="!visible.length" class="border border-ink p-6 text-center">
           <p class="font-display text-lg font-bold">Nothing open or upcoming here</p>
           <p class="mt-1 text-xs text-ink-soft">
-            <template v-if="tabInfo.alerts">You'll get a phone alert the moment a matching IPO is announced.</template>
-            <template v-else>No phone alerts are sent for this category.</template>
+            Phone alerts are sent for Foreign 10% and General Public issues.
           </p>
         </div>
       </template>
