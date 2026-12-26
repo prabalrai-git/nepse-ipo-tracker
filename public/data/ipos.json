@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-26T05:54:28Z",
+  "last_updated_utc": "2026-12-26T15:40:53Z",
   "as_of_date_npt": "2026-12-26",
   "sources": {
     "primary": {
@@ -10,7 +10,7 @@
     "crosscheck": {
       "name": "merolagani",
       "url": "https://merolagani.com/Ipo.aspx?type=upcoming",
-      "ok": true
+      "ok": false
     }
   },
   "counts": {
@@ -20,7 +20,9 @@
     "eligible_active": 1,
     "pipeline_skipped": 13
   },
-  "warnings": [],
+  "warnings": [
+    "cross-check source unavailable: could not fetch https://merolagani.com/Ipo.aspx?type=upcoming: HTTPSConnectionPool(host='merolagani.com', port=443): Max retries exceeded with url: /Ipo.aspx?type=upcoming (Caused by ConnectTimeoutError(<HTTPSConnection(host='merolagani.com', port=443) at 0x7fd5cff6c3b0>, 'Connection to merolagani.com timed out. (connect timeout=30)'))"
+  ],
   "crosscheck": {
     "missing_from_primary": []
   },
