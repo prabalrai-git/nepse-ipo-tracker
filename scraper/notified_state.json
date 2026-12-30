@@ -18,8 +18,14 @@
       "closing": "2026-11-30T22:29:34Z",
       "opened": "2026-11-27T05:40:21Z"
     },
+    "1637:8": {
+      "announced": "2026-12-30T06:30:38Z"
+    },
     "xc:kantipur-pharmaceuticals-lab-limited:GENERAL_PUBLIC:729000": {
       "flagged": "2026-12-18T05:25:20Z"
+    },
+    "xc:n-c-agro-tech-industries-limited:FOREIGN_EMPLOYMENT:202500": {
+      "flagged": "2026-12-30T06:30:38Z"
     }
   },
   "stale_alerted": false

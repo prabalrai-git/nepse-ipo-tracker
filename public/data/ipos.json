@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-29T17:13:54Z",
-  "as_of_date_npt": "2026-12-29",
+  "last_updated_utc": "2026-12-30T06:30:33Z",
+  "as_of_date_npt": "2026-12-30",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -15,14 +15,27 @@
   },
   "counts": {
     "Open": 0,
-    "Upcoming": 3,
+    "Upcoming": 5,
     "Closed": 7,
-    "eligible_active": 1,
-    "pipeline_skipped": 13
+    "eligible_active": 2,
+    "pipeline_skipped": 14
   },
-  "warnings": [],
+  "warnings": [
+    "CROSS-CHECK: MeroLagani announces 'N.C. Agro Tech Industries Limited is going to issue its 2,02,500.00 units of IPO shares to the Nepalese citizens working abroad starting from 28th Poush - 4th Magh, 2083' but ShareSansar has no matching entry"
+  ],
   "crosscheck": {
-    "missing_from_primary": []
+    "missing_from_primary": [
+      {
+        "company_name": "N.C. Agro Tech Industries Limited",
+        "units": 202500,
+        "quota_type": "FOREIGN_EMPLOYMENT",
+        "kind": "IPO",
+        "announced": "Dec 30, 2026",
+        "text": "N.C. Agro Tech Industries Limited is going to issue its 2,02,500.00 units of IPO shares to the Nepalese citizens working abroad starting from 28th Poush - 4th Magh, 2083",
+        "url": "https://merolagani.com/AnnouncementDetail.aspx?id=69404",
+        "units_differ": false
+      }
+    ]
   },
   "ipos": [
     {
@@ -83,6 +96,46 @@
       "source_status": "Upcoming",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/kumari-capital-limited-has-published-an-offer-letter-to-issue-100-million-units-of-rs-10-face-value-each-mutual-fund-scheme-kumari-equity-fund-2-to-the-general-public-from-21st-poush-to-24th-poush-2083-2026-12-22",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1637:8",
+      "symbol": "NCAGRO",
+      "company_name": "NC Agro  Tech Industries Limited",
+      "sector": "Manufacturing and Processing",
+      "units": 202500,
+      "price": 100.0,
+      "open_date": "2027-01-12",
+      "close_date": "2027-01-18",
+      "issue_manager": "Global IME Capital Limited",
+      "status": "Upcoming",
+      "quota_type": "FOREIGN_EMPLOYMENT",
+      "quota_source": "offer_letter",
+      "instrument": "IPO",
+      "eligible": true,
+      "source_status": "Upcoming",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/nc-agro-tech-industries-limited-has-published-an-offer-letter-to-issue-202500-units-ipo-shares-to-foreign-nepalese-employees-from-28th-poush-to-4th-magh-2083-2026-12-30",
+      "source": "sharesansar"
+    },
+    {
+      "id": "1637:5",
+      "symbol": "NCAGRO",
+      "company_name": "NC Agro  Tech Industries Limited",
+      "sector": "Manufacturing and Processing",
+      "units": 506250,
+      "price": 100.0,
+      "open_date": "2027-01-12",
+      "close_date": "2027-01-26",
+      "issue_manager": "Global IME Capital Limited",
+      "status": "Upcoming",
+      "quota_type": "OTHER",
+      "quota_source": "tab",
+      "instrument": "IPO",
+      "eligible": false,
+      "source_status": "Upcoming",
+      "status_conflict": false,
+      "announcement_url": "https://www.sharesansar.com/announcementdetail/nc-agro-tech-industries-limited-has-published-an-offer-letter-to-issue-506250-units-ipo-shares-to-the-industry-affected-locals-of-nawalparasi-basupu-district-gaidakot-municipality-ward-no-14-former-amrapuri-vdc-ward-no-1-and-2-from-28th-poush-to-12th-magh-2083-2026-12-30",
       "source": "sharesansar"
     },
     {
