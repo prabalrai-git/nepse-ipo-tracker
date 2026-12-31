@@ -1,6 +1,6 @@
 {
-  "last_updated_utc": "2026-12-30T16:58:59Z",
-  "as_of_date_npt": "2026-12-30",
+  "last_updated_utc": "2026-12-31T06:23:59Z",
+  "as_of_date_npt": "2026-12-31",
   "sources": {
     "primary": {
       "name": "sharesansar",
@@ -16,7 +16,7 @@
   "counts": {
     "Open": 0,
     "Upcoming": 5,
-    "Closed": 7,
+    "Closed": 6,
     "eligible_active": 2,
     "pipeline_skipped": 14
   },
@@ -256,26 +256,6 @@
       "source_status": "Closed",
       "status_conflict": false,
       "announcement_url": "https://www.sharesansar.com/announcementdetail/kantipur-pharmaceuticals-lab-limited-has-published-an-offer-letter-to-issue-90000-units-ipo-shares-to-foreign-nepalese-employees-from-10th-mangsir-to-15th-mangsir-2083-2026-11-16",
-      "source": "sharesansar"
-    },
-    {
-      "id": "1695:4:2026-11-18",
-      "symbol": "C50MF",
-      "company_name": "Citizens Super 50",
-      "sector": "Mutual Fund",
-      "units": 100000000,
-      "price": 10.0,
-      "open_date": "2026-11-18",
-      "close_date": "2026-11-30",
-      "issue_manager": "Citizens Capital Limited",
-      "status": "Closed",
-      "quota_type": "OTHER",
-      "quota_source": "tab",
-      "instrument": "MUTUAL_FUND",
-      "eligible": false,
-      "source_status": "Closed",
-      "status_conflict": false,
-      "announcement_url": "https://www.sharesansar.com/announcementdetail/citizens-capital-limited-is-closing-its-100-million-units-of-rs-10-face-value-each-citizens-super-50-to-the-general-public-from-today-14th-mangsir-2083-2026-11-30",
       "source": "sharesansar"
     }
   ]
